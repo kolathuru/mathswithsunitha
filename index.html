@@ -144,7 +144,10 @@ footer a{color:#fff}
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-primary btn-sm js-book" href="#contact">Free assessment</a>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a class="js-portal" href="https://classroom.google.com" target="_blank" rel="noopener" style="font-weight:600;font-size:.92rem;text-decoration:none">🔐 Student login</a>
+      <a class="btn btn-primary btn-sm js-book" href="#contact">Free assessment</a>
+    </div>
   </nav>
 </header>
 
@@ -295,6 +298,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     © <span id="yr"></span> Math with Sunitha · Math tutoring for Grades 6–12 · Mission Viejo, CA &amp; online
+    · <a class="js-portal" href="https://classroom.google.com" target="_blank" rel="noopener">Student login</a>
   </div>
 </footer>
 
@@ -308,10 +312,11 @@ footer a{color:#fff}
    ============================================================ */
 const CONFIG = {
   EMAIL:        "nsunithamaths@gmail.com",   // her Gmail address
-  WHATSAPP:     "+1 9492079851",   // digits only, with country code, e.g. 1XXXXXXXXXX
+  WHATSAPP:     "19492079851",   // digits only, with country code, e.g. 1XXXXXXXXXX
   BOOKING_URL:  "https://calendar.app.google/SXoTHjKw6JbSKcsJ8",   // Google Calendar appointment schedule link (or Calendly)
   FORMSPREE_ID: "mrpkgkbg",   // the ID from https://formspree.io/f/XXXXXXX  → "XXXXXXX"
-  YOUTUBE_URL:  "https://www.youtube.com/results?search_query=math+with+sunitha" // replace with channel URL, e.g. https://www.youtube.com/@yourchannel
+  YOUTUBE_URL:  "https://www.youtube.com/results?search_query=math+with+sunitha", // replace with channel URL, e.g. https://www.youtube.com/@yourchannel  
+  STUDENT_PORTAL_URL: "https://classroom.google.com" // student login (Google Classroom)
 };
 /* ============================================================ */
 
@@ -333,6 +338,7 @@ const CONFIG = {
     $$(".js-book").forEach(a => { a.href = CONFIG.BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
   }
   if (CONFIG.YOUTUBE_URL) $$(".js-yt").forEach(a => a.href = CONFIG.YOUTUBE_URL);
+  if (CONFIG.STUDENT_PORTAL_URL) $$(".js-portal").forEach(a => a.href = CONFIG.STUDENT_PORTAL_URL);
 
   const form = document.getElementById("contactForm");
   const msg = document.getElementById("formMsg");
