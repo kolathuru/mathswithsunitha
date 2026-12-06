@@ -70,6 +70,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
 .trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;font-size:.95rem;opacity:.92}
 .trust div::before{content:"✓ ";color:var(--accent);font-weight:700}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-photo{position:relative;justify-self:end;width:100%;max-width:420px}
+.hero-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--accent);border-radius:24px;z-index:0}
+.hero-photo img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:7/8;object-fit:cover;object-position:center top;border-radius:24px;box-shadow:0 20px 45px rgba(2,6,23,.45);filter:saturate(1.05) contrast(1.03)}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:2;border-radius:24px;pointer-events:none;background:linear-gradient(180deg,rgba(30,58,138,0) 55%,rgba(23,37,84,.55) 100%),linear-gradient(135deg,rgba(37,99,235,.18),rgba(245,158,11,.10));mix-blend-mode:multiply}
+.hero-photo figcaption{position:absolute;z-index:3;left:16px;bottom:16px;background:var(--accent);color:var(--ink);font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-photo{justify-self:center;max-width:320px;order:-1}
+}
 
 /* cards */
 .grid{display:grid;gap:20px}
@@ -94,7 +104,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .creds li:last-child{border-bottom:0}
 .creds b{display:block}
 .creds span{color:var(--muted);font-size:.95rem}
-.portrait{aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,#dbeafe,#fef3c7);display:grid;place-items:center;font-family:Georgia,serif;font-size:5rem;color:var(--navy)}
+.portrait{aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,#dbeafe,#fef3c7);display:grid;place-items:center;font-family:Georgia,serif;font-size:5rem;color:var(--navy);overflow:hidden;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 
 /* youtube */
 .yt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:32px}
@@ -155,7 +166,8 @@ footer a{color:#fff}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <span class="badge">📍 Mission Viejo, CA · 💻 Online across the USA</span>
     <h1>Math that finally <em>makes sense</em> for Grades 6–12</h1>
     <p class="lead">Personal tutoring with Dr. Sunitha, PhD in Applied Mathematics. She uses simple explanations, step-by-step solutions and practical problem-solving techniques to build real confidence, not just better grades.</p>
@@ -168,6 +180,12 @@ footer a{color:#fff}
       <div>University lecturer &amp; teaching fellow</div>
       <div>1-on-1, online or in person</div>
     </div>
+   </div>
+    <figure class="hero-photo">
+      <img src="sunitha%20header.jpeg" alt="Dr. Sunitha teaching math" width="560" height="640"
+           fetchpriority="high" onerror="this.closest('figure').remove()">
+      <figcaption>🎓 PhD Applied Mathematics</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -207,7 +225,10 @@ footer a{color:#fff}
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap about">
-    <div class="portrait" aria-hidden="true">∑</div>
+    <div class="portrait">
+      <img src="sunitha%201.jpeg" alt="Dr. Sunitha, math tutor" width="600" height="600" loading="lazy"
+           onerror="this.remove();this.parentNode&&(this.parentNode.textContent='∑')">
+    </div>
     <div>
       <h2>Meet Dr. Sunitha</h2>
       <p class="sub" style="margin-bottom:1rem">Dr. Sunitha is a mathematician and lifelong teacher. She has spent her career making complex ideas simple. She has taught mathematics at the college level and led university problem-solving sessions, and she now brings that experience to middle and high school students. Her goal is to make mathematics easier, one concept at a time.</p>
